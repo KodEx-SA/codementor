@@ -60,9 +60,16 @@
                                 <span class="badge bg-primary">Lvl {{ user.profile.level }}</span>
                             </a>
                         </li>
+
+                        {% comment %} Logout form {% endcomment %}
                         <li class="nav-item">
-                            <a class="nav-link" href="{% url 'users:logout' %}">Logout</a>
+                            <form action="{% url 'users:logout' %}" method="post">
+                                {% csrf_token %}
+
+                                <button type="submit" class="nav-link btn btn-link">Logout</button>
+                            </form>
                         </li>
+                        
                     {% else %}
                         <li class="nav-item">
                             <a class="nav-link" href="{% url 'users:login' %}">Login</a>
