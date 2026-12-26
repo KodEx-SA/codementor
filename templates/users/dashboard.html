@@ -6,7 +6,8 @@
         
             {% for snippet in recent_snippets %}
                 <h2>{{ snippet.title }}</h2>
-                <p>{{ snippet.content }}</p>
+                <p>{{ snippet.description | truncatewords:50 }}</p>
+                <pre class="bg-light p-3 rounded"><code>{{ snippet.code }}</code></pre>
             {% empty %}
                 <p>No recent snippets available.</p>
             {% endfor %}
