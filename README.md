@@ -75,6 +75,30 @@ CodeMentor is for developers who want to get better at reviewing code. The idea:
 
 6. Open http://localhost:8000
 
+### Running the project
+
+After the first-time installation, you only need this from the project folder:
+
+```bash
+sudo docker compose up -d                 # start all services
+```
+
+Then open http://localhost:8000 (admin: http://localhost:8000/admin).
+
+```bash
+sudo docker compose ps                    # check that services are running
+sudo docker compose logs -f web           # follow the web logs (Ctrl+C to stop following)
+sudo docker compose restart web           # restart Django
+sudo docker compose down                  # stop everything, keeping the database
+```
+
+If you pulled changes that include new migrations or dependencies:
+
+```bash
+sudo docker compose up --build -d
+sudo docker compose exec web python manage.py migrate
+```
+
 ## Pages
 
 | Address | Purpose | Login needed |
