@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+    {% block content %}
+        <div class="container mt-4 snippet">
+            <h1>{{ user.username }}'s Dashboard</h1>
+        
+            {% for snippet in recent_snippets %}
+                <h2>{{ snippet.title }}</h2>
+                <p>{{ snippet.content }}</p>
+            {% empty %}
+                <p>No recent snippets available.</p>
+            {% endfor %}
+        </div>
+    {% endblock content %}
